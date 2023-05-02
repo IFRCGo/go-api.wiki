@@ -1,7 +1,7 @@
 ## User Permissions
 Permissions are the granular(atomic) level of actions(Example: create, view, delete, etc.) that can be performed on some entity/module(Example: Field Report, DREF, etc.).
 
-Various modules and possible permissions are drafted below. These need to be discussed further.
+Some of the modules and possible permissions are drafted below. These need to be discussed further.
 
 ### 1. DREF
   - View / Export
@@ -25,4 +25,8 @@ These define who can view the entity. For example: one of the DREFs could only v
 ## User Roles
 - There will be static sets of user roles, each of which will also be statically associated with permissions.
 - A user can have multiple roles and the user's permissions will be the union of permission values for all of the roles.
-For example: A user can have a role `Regional DREF Coordinator` with permissions `(EDIT, VIEW)` for Asia and say the user also has another `National DREF` role with permissions `(DELETE, PUBLISH)` for Nepal. Then for some DREF in Nepal, the combined permisisons of the user will be `(EDIT, VIEW, DELETE, PUBLISH)`.
+For example: A user can have a role `Regional DREF Coordinator` with permissions `(EDIT, VIEW)` for Asia and say the user also has another `National DREF` role with permissions `(DELETE, PUBLISH)` for Nepal. Then for some DREF in Nepal, the combined permissions of the user will be `(EDIT, VIEW, DELETE, PUBLISH)`.
+
+## Country and Region Roles
+- The roles will be associated with a user in a region or a country.
+- If a user has some permissions for a region, then he/she will automatically have that permissions for a country within the region.
