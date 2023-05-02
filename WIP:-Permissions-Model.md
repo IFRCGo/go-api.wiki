@@ -30,3 +30,65 @@ For example: A user can have a role `Regional DREF Coordinator` with permissions
 ## Country and Region Roles
 - The roles will be associated with a user in a region or a country.
 - If a user has some permissions for a region, then he/she will automatically have that permissions for a country within the region.
+
+## Models Draft
+```python
+class BaseUserRole(models.Model):
+    """
+    Provides roles for different modules
+    """
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    dref_role = models.PositiveSmallIntegerField(choices=DREFRoles.choices)
+    three_w_role = models.PositiveSmallIntegerField(choices=ThreeWRoles.choices)
+    # ... other module/entity specific roles
+
+    is_ifrc_member = models.BooleanField(default=False)  # True means privileged IFRC role
+
+    class Meta:
+        abstract = True
+
+
+class UserCountriesRole(BaseUserRole):
+    countries = models.ManyToManyField(Country, blank=True)
+
+
+class UserRegionsRole(BaseUserRole):
+    # Empty regions means permissions for all the regions
+    regions = models.ManyToManyField(Region, blank=True)
+```
+
+## DREF Roles and Permissions Draft
+```python
+class DREFRoles(models.IntegerChoices):
+    ADMIN = 0, "Admin"
+    COORDINATOR = 100, "Coordinator"
+
+
+@unique
+class DREFPermissions(Enum):
+    VIEW = auto()  # View can also export
+    CREATE = auto()
+    UPDATE = auto()
+    DELETE = auto()
+    PUBLISH = auto()
+    APPROVE = auto()
+
+    @staticmethod
+    def get_for_role(role):
+        # TODO: assign appropriate permissions and roles
+        if role is None:
+            return []
+        if role == DREFRoles.ADMIN:
+            return [
+                DREFPermissions.VIEW,
+                DREFPermissions.CREATE,
+                DREFPermissions.UPDATE,
+                DREFPermissions.DELETE,
+            ]
+        elif role == DREFRoles.COORDINATOR:
+            return [
+                DREFPermissions.VIEW,
+                DREFPermissions.CREATE,
+            ]
+        return []
+```
