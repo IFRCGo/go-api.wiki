@@ -21,3 +21,8 @@ These define who can view the entity. For example: one of the DREFs could only v
   - **IFRC National Society**: Only IFRC national society members for a particular country or above can view.
   - **Authenticated**: Only authenticated users or above can view.
   - **Any(Public)**: Anyone can view.
+
+## User Roles
+- There will be static sets of user roles, each of which will also be statically associated with permissions.
+- A user can have multiple roles and the user's permissions will be the union of permission values for all of the roles.
+For example: A user can have a role `Regional DREF Coordinator` with permissions `(EDIT, VIEW)` for Asia and say the user also has another `National DREF` role with permissions `(DELETE, PUBLISH)` for Nepal. Then for some DREF in Nepal, the combined permisisons of the user will be `(EDIT, VIEW, DELETE, PUBLISH)`.
