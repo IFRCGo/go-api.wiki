@@ -49,6 +49,7 @@ class BaseUserRole(models.Model):
 
 
 class UserCountriesRole(BaseUserRole):
+    # Empty countries means permissions for all the regions
     countries = models.ManyToManyField(Country, blank=True)
 
 
