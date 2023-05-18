@@ -4,6 +4,7 @@
    - For each countries, there are permissions created for Admins.
    - Similar for regional admins.
    - Groups are created with Region/Country permissions. However, as it seems from `api/managements/commands/make_permissions.py`, there is a group for each country/region and has a single permission attached to it.
+   - For languages, Language API level access permissions are created for each language, along with a group for Language maintainers(Admin Panel) is added who can CRUD language objects.
 - ...
 
 
