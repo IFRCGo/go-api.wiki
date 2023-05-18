@@ -1,3 +1,13 @@
+# Current Implementation(as of May 2023): Overview
+- Based on Django Permissions
+- There are django management commands which will create user/group permissions other than model permissions. For example:
+   - For each countries, there are permissions created for Admins.
+   - Similar for regional admins.
+   - Groups are created with Region/Country permissions. However, as it seems from `api/managements/commands/make_permissions.py`, there is a group for each country/region and has a single permission attached to it.
+- ...
+
+
+# New model
 ## User Permissions
 Permissions are the granular(atomic) level of actions(Example: create, view, delete, etc.) that can be performed on some entity/module(Example: Field Report, DREF, etc.).
 
