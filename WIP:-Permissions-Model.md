@@ -7,7 +7,7 @@
    - For languages, Language API level access permissions are created for each language, along with a group for Language maintainers(Admin Panel) is added who can CRUD language objects.
    - Similarly, for PER also there are permissions created. There's one permission for Core PER Admin.
 - Most of the django based permissions are used in PER and Lang apps.
-- ...
+- This does not seem very scalable because we have to enumerate permissions for each entity and each country/each region.
 
 
 # New model
