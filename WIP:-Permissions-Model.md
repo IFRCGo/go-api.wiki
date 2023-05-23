@@ -10,6 +10,7 @@
 - This does not seem very scalable because we have to enumerate permissions for each entity and each country/each region.
 
 ### Update DREF Final Report
+- **NOTE**: This logic is not being used. There are just Permission classes defined for these.
 - Users with whom the final report is shared can update it.
 - This doesn't seem very good. At a point, there is a for loop and for each iteration, database query is made.
 
