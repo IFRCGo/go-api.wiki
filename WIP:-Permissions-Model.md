@@ -9,6 +9,10 @@
 - Most of the django based permissions are used in PER and Lang apps.
 - This does not seem very scalable because we have to enumerate permissions for each entity and each country/each region.
 
+### Update DREF Final Report
+- Users with whom the final report is shared can update it.
+- This doesn't seem very good. At a point, there is a for loop and for each iteration, database query is made.
+
 
 # New model
 ## User Permissions
