@@ -25,6 +25,14 @@
 
 - However, most of the groups are associated with a single permission, so having groups seems a bit redundant for now.
 
+### Visibiliy options
+Whether a user can view an entity is determined by the user's permissions and the entity's visibility options described below:
+- **IFRC**: Only top tier IFRC members/dmins can view.
+- **National Society**: Only National society members for a particular country or above can view.
+- **Membership**: Only authenticated users or above can view.
+- **Any(Public)**: Anyone can view.
+
+### Description
 - There are django management commands which will create user/group permissions other than model permissions. For example:
    - For each countries, there are permissions created for Admins.
    - Similar for regional admins.
