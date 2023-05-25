@@ -32,6 +32,22 @@ Whether a user can view an entity is determined by the user's permissions and th
 - **Membership**: Only authenticated users or above can view.
 - **Any(Public)**: Anyone can view.
 
+### Entities with visibility options
+- FieldReport
+- Event, EventSnippet, SituationReport, Snippet, RegionSnippet
+- Project, EmergencyProject
+- RegionKeyFigure, CountryKeyFigure
+- RegionSnippet
+- CountrySnippet
+- NiceDocument
+
+### Publishable Entities
+- DREF
+- DREFOperationalUpdate
+- DREFFinalReport
+These can be published only by regional admins.
+
+
 ### Description
 - There are django management commands which will create user/group permissions other than model permissions. For example:
    - For each countries, there are permissions created for Admins.
