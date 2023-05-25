@@ -13,9 +13,7 @@
 
 - Current Groups
    - [Country] Country Admins
-   - [Region]
-***
- Regional Admins
+   - [Region]Regional Admins
    - IFRC Admins
    - Language Maintainers(can CRUD strings)
 
