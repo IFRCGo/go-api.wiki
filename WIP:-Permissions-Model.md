@@ -1,5 +1,25 @@
 # Current Implementation(as of May 2023): Overview
 - Based on Django Permissions
+- Current Permissions
+   - Admin for <Country>
+   - Admin for <Region>
+   - IFRC Admin
+   - Language <lang> string maintainer
+
+   - PER admin for <Country>
+   - PER core admin
+- Current Groups
+   - <Country> Country Admins
+   - <Region> Regional Admins
+   - IFRC Admins
+   - Language Maintainers(can CRUD strings)
+
+   - Country PER Admins
+   - Regional PER Admins
+   - PER core admins
+
+- However, most of the groups are associated with a single permission, so having groups seems a bit redundant for now.
+
 - There are django management commands which will create user/group permissions other than model permissions. For example:
    - For each countries, there are permissions created for Admins.
    - Similar for regional admins.
