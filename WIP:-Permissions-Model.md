@@ -1,19 +1,21 @@
 # Current Implementation(as of May 2023): Overview
 - Based on Django Permissions
 - Current Permissions
-   - Admin for <Country>
-   - Admin for <Region>
+   - Admin for [Country]
+   - Admin for [Region]
    - IFRC Admin
-   - Language <lang> string maintainer
+   - Language [lang] string maintainer
 
-   - DREF Admin for <Region>
+   - DREF Admin for [Region]
 
-   - PER admin for <Country>
+   - PER admin for [Country]
    - PER core admin
 
 - Current Groups
-   - <Country> Country Admins
-   - <Region> Regional Admins
+   - [Country] Country Admins
+   - [Region]
+***
+ Regional Admins
    - IFRC Admins
    - Language Maintainers(can CRUD strings)
 
