@@ -6,13 +6,18 @@
    - IFRC Admin
    - Language <lang> string maintainer
 
+   - DREF Admin for <Region>
+
    - PER admin for <Country>
    - PER core admin
+
 - Current Groups
    - <Country> Country Admins
    - <Region> Regional Admins
    - IFRC Admins
    - Language Maintainers(can CRUD strings)
+
+   - DREF Regional Admins
 
    - Country PER Admins
    - Regional PER Admins
