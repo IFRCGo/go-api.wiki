@@ -45,7 +45,8 @@ Whether a user can view an entity is determined by the user's permissions and th
 - DREF
 - DREFOperationalUpdate
 - DREFFinalReport
-These can be published only by regional admins.
+
+**NOTE:** These can be published only by regional admins.
 
 
 ### Description
