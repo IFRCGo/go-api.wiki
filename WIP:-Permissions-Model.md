@@ -49,7 +49,7 @@ Whether a user can view an entity is determined by the user's permissions and th
 **NOTE:** These can be published only by regional admins.
 
 
-### Description
+### Implementation
 - There are django management commands which will create user/group permissions other than model permissions. For example:
    - For each countries, there are permissions created for Admins.
    - Similar for regional admins.
@@ -57,7 +57,6 @@ Whether a user can view an entity is determined by the user's permissions and th
    - For languages, Language API level access permissions are created for each language, along with a group for Language maintainers(Admin Panel) is added who can CRUD language objects.
    - Similarly, for PER also there are permissions created. There's one permission for Core PER Admin.
 - Most of the django based permissions are used in PER and Lang apps.
-- This does not seem very scalable because we have to enumerate permissions for each entity and each country/each region.
 
 ### Update DREF Final Report
 - **NOTE**: This logic is not being used. There are just Permission classes defined for these.
