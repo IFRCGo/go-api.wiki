@@ -2,23 +2,25 @@
 from functools import reduce
 from operator import concat
 from typing import TypeAlias, Literal, List, TypedDict, Type
+from enum import Enum
 
 from django.db import models
 from rest_framework import permissions, viewsets, request
 
+
 # Each user role is associated with one of the visibility levels
-VisibilityLevel: TypeAlias = Literal["ifrc", "ns", "movement", "membership", "public"]
-RoleScope: TypeAlias = Literal["country", "region", "global"]
-
-VISIBILITY_LEVELS: List[VisibilityLevel] = ["ifrc", "ns", "movement", "membership", "public"]
-
-
-class VisibilityChoices(models.TextChoices):
+class VisibilityLevel(Enum):
     IFRC = "ifrc"
     NS = "ns"
     MOVEMENT = "movement"
     MEMBERSHIP = "membership"
     PUBLIC = "public"
+
+
+class RoleScope(Enum):
+    COUNTRY = "country"
+    REGION = "region"
+    GLOBAL = "global"
 
 
 FieldReportPermission: TypeAlias = Literal["create", "edit", "delete", "publish"]
@@ -54,18 +56,18 @@ class Role(TypedDict):
 
 ROLES: dict[int, Role] = {
     RoleChoices.REGIONAL_ADMIN: {
-        "visibility_level": "ifrc",
+        "visibility_level": VisibilityLevel.IFRC,
         "permissions": {
             "field_report": ["create", "edit", "delete", "publish"]
         },
-        "role_scope": "region",
+        "role_scope": RoleScope.GLOBAL,
     },
     RoleChoices.EMERGENCY_ADMIN: {
-        "visibility_level": "ifrc",
+        "visibility_level": VisibilityLevel.IFRC,
         "permissions": {
             "emergency": ["create", "edit"],
         },
-        "role_scope": "global",
+        "role_scope": RoleScope.GLOBAL,
     },
     # ...
 }
@@ -86,7 +88,11 @@ class UserRegion(models.Model):
     region = models.ForeignKey("Region")
 
 
-def get_permission_class_for(module: PermissionModule, scope: RoleScope = "global") -> Type[permissions.BasePermission]:
+def get_permission_class_for(module: PermissionModule, scope: RoleScope = RoleScope.GLOBAL) -> Type[permissions.BasePermission]:
+    """
+    Return a dynamically generated permission class for a particular module and scope
+    Example: module can be, say, "field_report", scope can be "global"
+    """
     class IFRCGeneralPermission(permissions.BasePermission):
         def has_permission(self, request, view):
             if request.method in permissions.SAFE_METHODS:
@@ -126,7 +132,7 @@ def get_permission_class_for(module: PermissionModule, scope: RoleScope = "globa
 
 # EXAMPLE
 class FieldReportViewSet(viewsets.ModelViewset):
-    permission_classes = [get_permission_class_for("field_report", "global")]
+    permission_classes = [get_permission_class_for("field_report", RoleScope.GLOBAL)]
     ...
 
 
@@ -134,7 +140,7 @@ class ReadOnlyVisibilityViewsetMixin:
     request: request.Request
 
     def get_visibility_queryset(self, queryset):
-        choices = VisibilityChoices
+        choices = VisibilityLevel
 
         if not self.request.user.is_authenticated:
             return queryset.filter(visibility=choices.PUBLIC)
@@ -143,13 +149,13 @@ class ReadOnlyVisibilityViewsetMixin:
 
         visibility_levels = [ROLES[userrole.role]["visibility_level"] for userrole in user_roles]
 
-        if "ifrc" in visibility_levels:
+        if VisibilityLevel.IFRC in visibility_levels:
             return queryset
-        elif "movement" in visibility_levels:
+        elif VisibilityLevel.MOVEMENT in visibility_levels:
             return queryset.filter(visibility__in=[choices.MOVEMENT, choices.PUBLIC, choices.MEMBERSHIP])
-        elif "membership" in visibility_levels:
+        elif VisibilityLevel.MEMBERSHIP in visibility_levels:
             return queryset.filter(visibility__in=[choices.MEMBERSHIP, choices.PUBLIC])
-        elif "ns" in visibility_levels:
+        elif VisibilityLevel.NS in visibility_levels:
             levels = [choices.MOVEMENT, choices.PUBLIC, choices.MEMBERSHIP]
             user_countries = UserCountry.objects.filter(user=self.request.user)\
                 .values_list('id', flat=True)
