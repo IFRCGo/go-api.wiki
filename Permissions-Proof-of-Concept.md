@@ -76,6 +76,10 @@ ROLES: dict[int, Role] = {
 class UserRole(models.Model):
     user = models.ForeignKey("User")
     role = models.PositiveIntegerField(choices=RoleChoices.choices)
+    # IMPORTANT and TO DISCUSS
+    # NOTE: A simplification made here is that this role accounts for all three scopes.
+    # So, if users have a role "Country Admin", they are admin for all the
+    # countries in which they are associated to(UserCountry model).
 
 
 class UserCountry(models.Model):
